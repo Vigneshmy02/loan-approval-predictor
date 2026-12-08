@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Predictor</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 450px; margin: 40px auto;">
+    <h2>Bank Loan Approval Predictor</h2>
+
+    <form action="/predict" method="POST">
+        <label>Annual Income (in Lakhs):</label><br>
+        <input type="number" step="0.1" name="income" required placeholder="e.g. 10.0"><br><br>
+
+        <label>Loan Amount (in Lakhs):</label><br>
+        <input type="number" step="0.1" name="loan_amount" required placeholder="e.g. 16.0"><br><br>
+
+        <label>CIBIL Score (300 - 900):</label><br>
+        <input type="number" name="cibil" required placeholder="e.g. 760"><br><br>
+
+        <label>Employment Type:</label><br>
+        <select name="employment_type">
+            <option value="0">Salaried</option>
+            <option value="1">Self-Employed</option>
+        </select><br><br>
+
+        <button type="submit">Check Loan Status</button>
+    </form>
+
+    {% if prediction_text %}
+        <h3 style="margin-top: 25px; color: #1a56db;">{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
