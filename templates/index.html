@@ -2,32 +2,200 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Loan Approval Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Loan Approval Predictor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .header p {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 13px;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .hint {
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #2563eb;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-approved {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1.5px solid #6ee7b7;
+        }
+
+        .result-rejected {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1.5px solid #fca5a5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; max-width: 450px; margin: 40px auto;">
-    <h2>Bank Loan Approval Predictor</h2>
+<body>
+    <div class="card">
+        <div class="header">
+            <span class="badge">ML + FLASK APP</span>
+            <h2>Loan Approval Predictor</h2>
+            <p>Enter applicant details to check eligibility instantly</p>
+        </div>
 
-    <form action="/predict" method="POST">
-        <label>Annual Income (in Lakhs):</label><br>
-        <input type="number" step="0.1" name="income" required placeholder="e.g. 10.0"><br><br>
+        <form action="/predict" method="POST">
+            <div class="row">
+                <div class="form-group">
+                    <label for="income">Annual Income (₹ L)</label>
+                    <input type="number" step="0.1" id="income" name="income" required placeholder="e.g. 10.0">
+                </div>
 
-        <label>Loan Amount (in Lakhs):</label><br>
-        <input type="number" step="0.1" name="loan_amount" required placeholder="e.g. 16.0"><br><br>
+                <div class="form-group">
+                    <label for="loan_amount">Loan Amount (₹ L)</label>
+                    <input type="number" step="0.1" id="loan_amount" name="loan_amount" required placeholder="e.g. 16.0">
+                </div>
+            </div>
 
-        <label>CIBIL Score (300 - 900):</label><br>
-        <input type="number" name="cibil" required placeholder="e.g. 760"><br><br>
+            <div class="form-group">
+                <label for="cibil">CIBIL Score</label>
+                <input type="number" id="cibil" name="cibil" min="300" max="900" required placeholder="e.g. 760">
+                <div class="hint">Standard credit score range: 300 to 900</div>
+            </div>
 
-        <label>Employment Type:</label><br>
-        <select name="employment_type">
-            <option value="0">Salaried</option>
-            <option value="1">Self-Employed</option>
-        </select><br><br>
+            <div class="form-group">
+                <label for="employment_type">Employment Type</label>
+                <select id="employment_type" name="employment_type">
+                    <option value="0">Salaried</option>
+                    <option value="1">Self-Employed</option>
+                </select>
+            </div>
 
-        <button type="submit">Check Loan Status</button>
-    </form>
+            <button type="submit">Check Loan Eligibility</button>
+        </form>
 
-    {% if prediction_text %}
-        <h3 style="margin-top: 25px; color: #1a56db;">{{ prediction_text }}</h3>
-    {% endif %}
+        {% if prediction_text %}
+            <div class="result-box {% if 'Approved' in prediction_text %}result-approved{% else %}result-rejected{% endif %}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
 </body>
 </html>
